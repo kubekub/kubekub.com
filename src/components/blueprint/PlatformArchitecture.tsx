@@ -96,12 +96,23 @@ const App = () => {
           <div className={`relative bg-slate-50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl ${isCompact ? 'p-3 md:p-4' : 'p-6 md:p-8'}`}>
             <LayerHeader title="Kubekub Agentic" icon={Zap} color="text-rose-400" />
             
-            <div className={`grid grid-cols-1 md:grid-cols-5 ${isCompact ? 'gap-3' : 'gap-6'}`}>
+            <div className={`grid grid-cols-1 md:grid-cols-3 ${isCompact ? 'gap-3' : 'gap-6'}`}>
               <TechCard title="KAgent" icon={Cpu} subtext="Autonomous Orchestration" type="agent" />
+              <TechCard title="Agent Substrate" icon={Box} subtext="Sandboxed Agent Runtime" type="agent" />
               <TechCard title="Agent Gateway" icon={Network} subtext="Agent Protocol Handling" type="agent" />
               <TechCard title="Envoy AI Gateway" icon={Share2} subtext="LLM Traffic Management" type="agent" />
               <TechCard title="ToolHive" icon={Wrench} subtext="MCP Tool Execution" type="agent" />
               <TechCard title="kmcp" icon={Plug} subtext="Kubernetes MCP" type="agent" />
+            </div>
+
+            <div className={`${isCompact ? 'mt-3 p-3' : 'mt-6 p-5'} rounded-xl border border-dashed border-slate-300 dark:border-slate-700`}>
+              <h3 className={`${isCompact ? 'text-xs mb-2' : 'text-sm mb-4'} font-bold text-slate-700 dark:text-slate-400 uppercase tracking-wider`}>
+                Exploring
+              </h3>
+              <div className={`grid grid-cols-2 ${isCompact ? 'gap-2' : 'gap-4'}`}>
+                <TechCard title="MLflow" icon={Activity} subtext="Tracing & Evaluation" />
+                <TechCard title="Kubeflow" icon={Layers} subtext="ML Pipelines" />
+              </div>
             </div>
             
             <div className={`absolute left-1/2 bottom-0 w-0.5 ${isCompact ? 'h-6' : 'h-12'} bg-gradient-to-b from-slate-300 dark:from-slate-700 to-transparent translate-y-full -translate-x-1/2 hidden md:block`} />
@@ -116,11 +127,11 @@ const App = () => {
         >
           {!isCompact && <div className={`absolute -inset-4 bg-gradient-to-r from-amber-500/10 to-yellow-500/10 rounded-3xl blur-xl transition-opacity duration-500 ${activeLayer === 'auth' ? 'opacity-100' : 'opacity-0'}`} />}
           <div className={`relative bg-slate-50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl ${isCompact ? 'p-3 md:p-4' : 'p-6 md:p-8'}`}>
-            <LayerHeader title="KubeKub Identity" icon={ShieldCheck} color="text-amber-400" />
+            <LayerHeader title="Kubekub Identity" icon={ShieldCheck} color="text-amber-400" />
             
             <div className={`grid grid-cols-1 md:grid-cols-2 ${isCompact ? 'gap-3' : 'gap-6'}`}>
               <TechCard title="OAuth2 (Keycloak)" icon={UserCheck} subtext="Authentication" type="security" />
-              <TechCard title="Authorization Policies" icon={ShieldCheck} subtext="Fine-Grained Access" type="security" />
+              <TechCard title="OpenFGA" icon={ShieldCheck} subtext="Fine-Grained Authorization" type="security" />
             </div>
             
             <div className={`absolute left-1/2 bottom-0 w-0.5 ${isCompact ? 'h-6' : 'h-12'} bg-gradient-to-b from-slate-300 dark:from-slate-700 to-transparent translate-y-full -translate-x-1/2 hidden md:block`} />
@@ -135,7 +146,7 @@ const App = () => {
         >
           {!isCompact && <div className={`absolute -inset-4 bg-gradient-to-r from-emerald-500/10 to-purple-500/10 rounded-3xl blur-xl transition-opacity duration-500 ${activeLayer === 'ops' ? 'opacity-100' : 'opacity-0'}`} />}
           <div className={`relative bg-slate-50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl ${isCompact ? 'p-3 md:p-4' : 'p-6 md:p-8'}`}>
-            <LayerHeader title="KubeKub Ops" icon={Layers} color="text-emerald-400" />
+            <LayerHeader title="Kubekub Ops" icon={Layers} color="text-emerald-400" />
             
             {/* GitOps Section - Platform Management */}
             <div className={`bg-gradient-to-r from-indigo-100 dark:from-indigo-900/40 to-purple-100 dark:to-purple-900/40 rounded-xl ${isCompact ? 'p-3' : 'p-5'} border-2 border-indigo-300 dark:border-indigo-500/40 ${isCompact ? 'mb-3' : 'mb-6'}`}>

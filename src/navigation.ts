@@ -1,86 +1,26 @@
-import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
+import type { Locale } from './data/home';
 
-type Locale = 'en' | 'es';
+const localizePath = (locale: Locale, path: string) => (locale === 'es' ? `/es${path}` : path);
 
-const localizePath = (locale: Locale, path: string) => {
-  if (locale === 'es') {
-    return path === '/' ? '/es' : `/es${path}`;
-  }
-  return path;
-};
-
-export const getHeaderData = (locale: Locale = 'en') => {
-  if (locale === 'es') {
-    return {
-      links: [
-        {
-          text: 'Inicio',
-          href: localizePath(locale, '/'),
-        },
-        {
-          text: 'Técnico',
-          href: localizePath(locale, '/technical'),
-        },
-        {
-          text: 'Blueprint',
-          href: localizePath(locale, '/blueprint'),
-        },
-        {
-          text: 'Patrones',
-          href: localizePath(locale, '/emerging-patterns'),
-        },
-        {
-          text: 'Blog',
-          href: localizePath(locale, '/blog'),
-        },
-        {
-          text: 'Equipo',
-          href: localizePath(locale, '/team'),
-        },
-        {
-          text: 'Contacto',
-          href: localizePath(locale, '/contact'),
-        },
-      ],
-    };
-  }
-
-  return {
-    links: [
-      {
-        text: 'Home',
-        href: localizePath(locale, '/'),
-      },
-      {
-        text: 'Technical',
-        href: localizePath(locale, '/technical'),
-      },
-      {
-        text: 'Blueprint',
-        href: localizePath(locale, '/blueprint'),
-      },
-      {
-        text: 'Emerging Patterns',
-        href: localizePath(locale, '/emerging-patterns'),
-      },
-      {
-        text: 'Blog',
-        href: localizePath(locale, '/blog'),
-      },
-      {
-        text: 'Team',
-        href: localizePath(locale, '/team'),
-      },
-      {
-        text: 'Contact',
-        href: localizePath(locale, '/contact'),
-      },
-    ],
-  };
-};
+export const getHeaderData = (locale: Locale = 'en') => ({
+  links: [
+    { text: 'Blueprint', href: localizePath(locale, '/blueprint') },
+    { text: 'Blog', href: localizePath(locale, '/blog') },
+    { text: locale === 'es' ? 'Contacto' : 'Contact', href: localizePath(locale, '/contact') },
+  ],
+});
 
 export const headerData = getHeaderData('en');
 
-export const footerData = {}
- 
-
+export const getFooterData = (locale: Locale = 'en') => ({
+  links: [],
+  secondaryLinks: [],
+  socialLinks: [
+    { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://linkedin.com/company/kubekub' },
+    { ariaLabel: 'GitHub', icon: 'tabler:brand-github', href: 'https://github.com/kubekub' },
+  ],
+  footNote:
+    locale === 'es'
+      ? 'Ingeniería de plataforma freelance para IA agéntica · Juan C. G. Pelaez · Barcelona'
+      : 'Freelance platform engineering for agentic AI · Juan C. G. Pelaez · Barcelona',
+});

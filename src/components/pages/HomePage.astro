@@ -1,0 +1,133 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import { homeContent, type Locale } from '~/data/home';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { hero, problem, platform, aiAct, process, experience, contact, metadata } = homeContent[Astro.props.locale];
+
+const container = 'mx-auto max-w-5xl px-4 sm:px-6';
+const heading = 'font-heading text-3xl font-bold tracking-tight md:text-4xl';
+const intro = 'mt-4 max-w-2xl text-lg text-muted';
+const border = 'border-gray-200 dark:border-slate-800';
+---
+
+<Layout metadata={{ ...metadata, ignoreTitleTemplate: true }}>
+  <section class={`${container} py-20 md:py-28`}>
+    <h1 class="max-w-4xl font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+      {hero.title}
+    </h1>
+    <p class="mt-6 text-xl text-muted">{hero.subtitle}</p>
+    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+      <Button variant="primary" {...hero.primary} />
+      <Button {...hero.secondary} />
+    </div>
+  </section>
+
+  <section class={`border-t ${border}`}>
+    <div class={`${container} py-16 md:py-20`}>
+      <h2 class={`${heading} max-w-3xl`}>{problem.title}</h2>
+      <p class={intro}>{problem.intro}</p>
+      <ul class="mt-8 space-y-4 border-l-4 border-primary pl-6 text-xl font-medium">
+        {problem.questions.map((question) => <li>{question}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class={`border-t bg-slate-50 dark:bg-slate-900/30 ${border}`}>
+    <div class={`${container} py-16 md:py-20`}>
+      <h2 class={heading}>{platform.title}</h2>
+      <p class={intro}>{platform.intro}</p>
+      <dl class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+        {
+          platform.items.map(({ name, tools, text }) => (
+            <div>
+              <dt class="text-xl font-bold">{name}</dt>
+              <dd class="mt-1 font-medium text-primary dark:text-blue-300">{tools}</dd>
+              <dd class="mt-2 text-muted">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-10 text-muted">{platform.exploring}</p>
+      <div class="mt-8">
+        <Button {...platform.link} />
+      </div>
+    </div>
+  </section>
+
+  <section class={`border-t ${border}`}>
+    <div class={`${container} py-16 md:py-20`}>
+      <h2 class={heading}>{aiAct.title}</h2>
+      <p class={intro}>{aiAct.intro}</p>
+      <div class="mt-10">
+        <div class="hidden grid-cols-[1fr_2fr] gap-8 pb-3 text-sm font-semibold text-muted md:grid" aria-hidden="true">
+          <span>{aiAct.askLabel}</span>
+          <span>{aiAct.giveLabel}</span>
+        </div>
+        <dl>
+          {
+            aiAct.items.map(({ article, ask, give }) => (
+              <div class={`grid gap-2 border-t py-6 md:grid-cols-[1fr_2fr] md:gap-8 ${border}`}>
+                <dt>
+                  <span class="block font-bold">{ask}</span>
+                  <span class="text-sm text-muted">{article}</span>
+                </dt>
+                <dd class="text-muted">{give}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <p class={`border-t pt-6 ${border}`}>{aiAct.note}</p>
+    </div>
+  </section>
+
+  <section class={`border-t ${border}`}>
+    <div class={`${container} py-16 md:py-20`}>
+      <h2 class={heading}>{process.title}</h2>
+      <ol class="mt-10 grid gap-10 md:grid-cols-3">
+        {
+          process.items.map(({ name, text }, index) => (
+            <li>
+              <h3 class="text-xl font-bold">
+                {index + 1}. {name}
+              </h3>
+              <p class="mt-2 text-muted">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class={`border-t ${border}`}>
+    <div class={`${container} py-16 md:py-20`}>
+      <h2 class={heading}>{experience.title}</h2>
+      <p class={intro}>{experience.intro}</p>
+      <dl class="mt-10 grid gap-10 md:grid-cols-3">
+        {
+          experience.items.map(({ company, text }) => (
+            <div>
+              <dt class="text-xl font-bold">{company}</dt>
+              <dd class="mt-2 text-muted">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class={`border-t bg-slate-50 dark:bg-slate-900/30 ${border}`}>
+    <div class={`${container} py-16 md:py-20`}>
+      <h2 class={heading}>{contact.title}</h2>
+      <p class={intro}>{contact.text}</p>
+      <div class="mt-8">
+        <Button variant="primary" {...contact.action} />
+      </div>
+    </div>
+  </section>
+</Layout>
