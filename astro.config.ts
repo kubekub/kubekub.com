@@ -28,6 +28,15 @@ export default defineConfig({
   outDir: './docs',
   trailingSlash: 'ignore',
 
+  redirects: {
+    '/technical': '/blueprint',
+    '/emerging-patterns': '/blueprint',
+    '/team': '/contact',
+    '/es/technical': '/es/blueprint',
+    '/es/emerging-patterns': '/es/blueprint',
+    '/es/team': '/es/contact',
+  },
+
   integrations: [
     tailwind({
       applyBaseStyles: false,

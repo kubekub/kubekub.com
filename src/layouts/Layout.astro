@@ -22,7 +22,8 @@ export interface Props {
 }
 
 const { metadata = {} } = Astro.props;
-const { language, textDirection } = I18N;
+const { textDirection } = I18N;
+const language = /^\/es(\/|$)/.test(Astro.url.pathname) ? 'es' : I18N.language;
 ---
 
 <!doctype html>

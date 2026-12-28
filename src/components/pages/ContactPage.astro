@@ -1,0 +1,61 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import type { Locale } from '~/data/home';
+
+export interface Props {
+  locale: Locale;
+}
+
+const email = 'hello@kubekub.com';
+
+const content = {
+  en: {
+    metadata: { title: 'Contact', description: 'Contact Kubekub about your AI agent platform on Kubernetes.' },
+    title: "Let's talk",
+    text: 'Write a few lines about your agents, your Kubernetes setup, and what is stopping you from going to production.',
+    locationLabel: 'Location',
+    location: 'Barcelona, Spain. Remote work.',
+    whoLabel: 'Who you will work with',
+    who: 'Kubekub is the freelance practice of',
+  },
+  es: {
+    metadata: { title: 'Contacto', description: 'Contacta con Kubekub sobre tu plataforma de agentes de IA.' },
+    title: 'Hablemos',
+    text: 'Escribe unas líneas sobre tus agentes, tu entorno de Kubernetes y qué te impide pasar a producción.',
+    locationLabel: 'Ubicación',
+    location: 'Barcelona, España. Trabajo en remoto.',
+    whoLabel: 'Con quién trabajarás',
+    who: 'Kubekub es la actividad freelance de',
+  },
+}[Astro.props.locale];
+
+const link = 'text-primary underline underline-offset-4 dark:text-blue-300';
+---
+
+<Layout metadata={content.metadata}>
+  <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6 md:py-28">
+    <h1 class="font-heading text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{content.title}</h1>
+    <p class="mt-6 max-w-2xl text-xl text-muted">{content.text}</p>
+    <div class="mt-10">
+      <Button variant="primary" text={email} href={`mailto:${email}`} />
+    </div>
+    <dl class="mt-16 grid gap-10 border-t border-gray-200 pt-10 dark:border-slate-800 md:grid-cols-3">
+      <div>
+        <dt class="font-bold">{content.whoLabel}</dt>
+        <dd class="mt-2 text-muted">
+          {content.who}
+          <a class={link} href="https://www.linkedin.com/in/juancarlosgpelaez/">Juan C. G. Pelaez</a>.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-bold">LinkedIn</dt>
+        <dd class="mt-2"><a class={link} href="https://linkedin.com/company/kubekub">Kubekub</a></dd>
+      </div>
+      <div>
+        <dt class="font-bold">{content.locationLabel}</dt>
+        <dd class="mt-2 text-muted">{content.location}</dd>
+      </div>
+    </dl>
+  </section>
+</Layout>

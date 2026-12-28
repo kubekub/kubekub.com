@@ -11,7 +11,7 @@ metadata:
   title:
     default: Kubekub
     template: '%s — Kubekub'
-  description: "\U0001F680 Architecting AI Platforms on Kubernetes."
+  description: 'Secure, open source platforms for AI agents on Kubernetes.'
   robots:
     index: true
     follow: true
